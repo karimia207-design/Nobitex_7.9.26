@@ -1,0 +1,50 @@
+
+> nobitex-scanner-android@7.9.26 validate
+> node scripts/validate-release.mjs && node scripts/test-indicators.mjs && node scripts/test-indicator-reference-vectors.mjs && node scripts/test-opportunity-engine.mjs && node scripts/test-legacy-discovery.mjs && node scripts/test-opportunity-history.mjs && node scripts/test-surveillance-engine.mjs && node scripts/test-market-coverage.mjs && node scripts/test-monitor-lifecycle.mjs && node scripts/test-candle-refresh-schedule.mjs && node scripts/test-trading-session.mjs && node scripts/test-opportunity-proximity.mjs && node scripts/test-signal-filter.mjs && node scripts/test-ui-regressions.mjs && node scripts/test-home-categories.mjs && node scripts/test-entry-persistence.mjs && node scripts/test-continuity.mjs && node scripts/test-cost-authorization.mjs && node scripts/test-published-status.mjs && node scripts/test-levels-and-alerts.mjs && node scripts/test-public-candles.mjs && node scripts/test-network-resilience.mjs && node scripts/test-android-recovery.mjs && node scripts/test-release-7921.mjs && node scripts/test-notifications-7922.mjs && node scripts/test-entry-7923.mjs && node scripts/test-review-7924.mjs && node scripts/test-report-7925.mjs && node scripts/test-pullback-7926.mjs
+
+web/index.html: CSP, external scripts, unique DOM IDs, collapsed monitor, portfolio backtest panel and table structure verified
+web/mobile-index.html: CSP, external scripts, unique DOM IDs, collapsed monitor, portfolio backtest panel and table structure verified
+v7.9.26 release checks passed: full active-USDT universe, rotating scan tiers, prioritized live candle coverage, observation/entry separation, strict execution gates, risk snapshots, backtest, watchlist, session workflow, native bridge and UI.
+Indicator formula parity passed: 13 series checked (internal reference, deterministic synthetic data).
+Backtest metrics unit check passed: Win Rate, Profit Factor, Maximum Drawdown, Expectancy and net P/L.
+Risk model unit check passed: exit half-spread increases net stop risk and reduces stop proceeds.
+Backtest stop-fill checks passed: gap-through stop fills at open; intrabar touch fills at stop.
+Multi-symbol portfolio aggregation unit check passed: concurrency cap and shared equity risk budget.
+Empty-sample metrics, same-bar exits and next-bar capacity passed.
+Ready-gate hysteresis check passed: distinct fresh quotes, six-second confirmation and candle-frame reset.
+External TA-Lib reference vectors passed: 4 RSI boundary cases (https://github.com/TA-Lib/ta-lib/blob/main/src/ta_func/ta_RSI.c).
+Multi-strategy discovery checks passed: trend, pullback, range, breakout, observation-only forming candidate without risk, score components and mandatory-data rejection.
+Legacy discovery compatibility checks passed: v4 40/60 primary and reversal discovery recovered; invalid data and weak 4h regime remain excluded.
+Daily opportunity history checks passed: only confirmed triggers counted, duplicate candle suppressed, Tehran day key validated.
+Surveillance/entry separation checks passed: economic/risk gates do not block observation; stale, incoherent, closed-market and unhealthy-market candidates remain excluded.
+Market coverage checks passed: 237-market universe, 187-symbol dynamic rotation, 440-channel headroom, live quote/candle recalculation, and strategy-independent risk gates.
+Monitor lifecycle checks passed: ineligible release, queued/active states, tradeability ranking and starvation-resistant oldest-first ordering.
+Candle refresh schedule checks passed: close-aware 1H/4H refresh, no repeated post-close polling, Tehran :30 phase aggregation, frameDue integration and unchanged strict Snapshot coherence.
+Trading-session v7.9.26 checks passed: surveillance selection is separate from execution authorization; 15/30/45/60 minute timeboxes, 12-default/15-max capacity, 70/30 rotation, two-session cooldown priority, strong-repeat exception and trigger diagnostics.
+Opportunity proximity passed: missing/conflicting data excluded, strict boundaries, separate marginal watch and near-entry.
+Signal-filter checks passed: execution-authorized waiting, display-only near candidates, confirmed entry and legacy MTF separation.
+UI regression checks passed: coin detail modal opens, timeframe details render, settings persist, and Android update version is monotonic.
+web/index.html: 4 collapsed categories, key DOM IDs, header tools and responsive layout passed
+web/mobile-index.html: 4 collapsed categories, key DOM IDs, header tools and responsive layout passed
+Home category UI regression tests passed.
+Retest window, direct breakout, RR, volume, live persistence, invalidation, filter and session guards passed.
+Continuity passed: lifecycle, pause, cooldown, fair scan, queue resume, frame deduplication, late REST, fresh confirmation.
+Cost status, saved values, explicit confirmation, independent technical status, per-symbol risk reasons, persistence and alert gating passed.
+Verified cost persistence: write denial, silent drop, stale review, readback and non-cost settings preservation passed.
+Session report passed: null target and RR remain missing, real zero remains numeric, preview disclaims authorization.
+Six-indicator review passed: missing and invalid targets cannot be shown as valid.
+Synthetic overhead resistance switch passed: .417 -> .4185 (no net target); .419 -> .521.
+Published status: blocked technical trigger, silent waiting, duplicate quote, confirmed entry, revoked costs and superseded record agree across diagnostics, watchlist, CSV and alerts.
+Alert routing passed: delayed universe, distinct notices, worker warm/cold routes, invalid input, mock Android and local fallback. Java contract checked statically.
+Level copying passed: individual decimal strings, tiny prices, grouped text, disabled/invalid targets.
+Chart queue: two concurrent jobs max, most recent waiting chart first, all slots released.
+Public candles passed: 5 intervals, malformed/short/stale history, JSON classes, 429, local/web/mock native, order, deduplication, isolated queues, cooldown, symbol-specific recovery and diagnostics.
+Network resilience passed: real queue with simulated time/transport, 12–30s, bounded retries and cooldown, 429, offline/network/502, source isolation, dashboard, escaping, selective recovery and CI upload pins.
+Android monitor JS (simulated bridge/frozen timers) passed: hung read/update/restore, fetch abort, direct pulse, retry, late reply, manual stop, pause, page lifecycle. Java wiring checked statically only.
+Release 7.9.26 (regression 7921): mode plans, export mock (UTF-8/BOM, cancellation, failure), and snapshot backup round-trip passed.
+Android notification policy passed: simulated offline window, recovery, failed REST, WS traffic, channel shortcut, pause, mute and deduplication. Java checked statically.
+7.9.26 (regression 7923): simulated native stats, quote gates, expiry in lock, 429 cooldown, notification results, deduplication, Tehran rollover and bridge routes passed.
+7.9.26 review passed: strict admission, deduplication, storage, elapsed time, costs, MFE/MAE, boundaries, gaps, ambiguity, timeout, post-stop, periods, strategies and filter counts.
+7.9.26 cache passed: fresh 1h/4h accepted; stale, missing, duplicate, open, retry, WebSocket-only and failed frames excluded without network or writes.
+7.9.26 journal + simulated Android bridge passed: admission, persistence, delivery, duplicate handling, corrupt storage, 6225539 UTF-8 bytes, 54 chunks, cancel/failure/truncation/size limits.
+7.9.26: offline scanner -> observer passed: structural repricing, source/freshness, rejected/invalidated setups, spread recovery, touch without permit, restart, duplicate suppression and two-quote authorization.

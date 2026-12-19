@@ -1,0 +1,1 @@
+Offline SpotTicket + ReportSpool checks passed: 6960000 bytes

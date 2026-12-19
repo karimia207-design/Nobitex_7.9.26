@@ -1,0 +1,6 @@
+web actual analysis of identical synthetic candles: {"valid":210,"scanned":211,"additional":156,"counts":{"surveillance":210,"await":0,"technical":0,"ready":0}}
+web: diagnostic and permission JSON match, including simulation, performance, causes, six pattern groups, strategies and profiles.
+web/index.html: PASS. Pullback observer & panel loaded, 54 fresh pairs restored without HTTP, stale pair excluded, out-of-filter search via five priority frames, stable DOM, quote timestamps and price reversals, synthetic 205/4/3/1 counts and rows, ancillary filter, single published permission after two quotes, single review observation.
+www actual analysis of identical synthetic candles: {"valid":210,"scanned":211,"additional":156,"counts":{"surveillance":210,"await":0,"technical":0,"ready":0}}
+www: diagnostic and permission JSON match, including simulation, performance, causes, six pattern groups, strategies and profiles.
+www/index.html: PASS. Pullback observer & panel loaded, 54 fresh pairs restored without HTTP, stale pair excluded, out-of-filter search via five priority frames, stable DOM, quote timestamps and price reversals, synthetic 205/4/3/1 counts and rows, ancillary filter, single published permission after two quotes, single review observation.

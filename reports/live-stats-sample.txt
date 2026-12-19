@@ -1,0 +1,8 @@
+2026-12-19T07:49:07.566428+00:00 Live WebSocket text payload; not total app or phone traffic.
+Connected: True
+Duration in seconds: 42.6
+All-market publications/bytes: 4 557106
+Ten individual channels publications/bytes: 30 10003
+Individual markets observed: 10 / 10
+Last values match exactly (asynchronous, not synchronized by server timestamp): 10 / 10
+Errors: []

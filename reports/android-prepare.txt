@@ -1,0 +1,18 @@
+
+> nobitex-scanner-android@7.9.26 build:web
+> node scripts/build-web.mjs
+
+Web assets for Android prepared in ./www
+✔ Copying web assets from www to android/app/src/main/assets/public in 89.00ms
+✔ Creating capacitor.config.json in android/app/src/main/assets in 1.86ms
+✔ copy android in 138.52ms
+✔ Updating Android plugins in 2.50ms
+[info] Found 2 Capacitor plugins for android:
+       @capacitor/app@8.1.2
+       @capacitor/local-notifications@8.3.1
+✔ update android in 260.88ms
+[info] Sync finished in 0.554s
+Android project prepared. Use assembleRelease with NOBITEX_ANDROID_KEYSTORE_PATH, or assembleDebug only for temporary testing.
+        versionCode 7926
+        versionName "7.9.26"
+Web assets, mobile launch page, and native Java source match.
